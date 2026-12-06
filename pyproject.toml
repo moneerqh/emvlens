@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emvlens"
+version = "0.1.0"
+description = "Decode EMV chip (BER-TLV) data into readable fields: TVR, CVM, AIP, cryptograms, amounts and more."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Moneer Qaqish" }]
+keywords = ["emv", "tlv", "payments", "chip", "iso7816", "cards", "acquiring"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+    "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+emvlens = "emvlens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/moneerqh/emvlens"
+Issues = "https://github.com/moneerqh/emvlens/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
